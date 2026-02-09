@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<head>
+    <title>STM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Study Sync</h2>
+        <br>
+        <div class="nav-item active" id="tasks">Tasks</div>
+        <div class="nav-item" id="calendar">Calendar</div>
+        <div class="nav-item" id="timer">Timer</div>
+        <button id="theme-toggle">Dark Mode</button>
+    </div>
+
+    <div class="main">
+        <h2 id="page-title">Tasks</h2>
+
+        <!-- Tasks View -->
+        <div id="view-tasks" class="view active">
+            <div class="flex">
+                <div class="box" style="flex:1; text-align: center;">Total: <span id="statTotal">0</span></div>
+                <div class="box" style="flex:1; text-align: center;">Pending: <span id="statPending">0</span></div>
+            </div>
+
+            <div class="box">
+                <form id="taskForm">
+                    <div class="flex">
+                        <label>Title:</label><input id="inpTitle" required>
+                        <label>Subject:</label><input id="inpSubject">
+                    </div>
+                    <div class="flex">
+                        <label>Date:</label><input id="inpDeadline" type="date">
+                        <label>Priority:</label>
+                        <select id="inpPriority">
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                    <div class="flex">
+                        <label>Desc:</label><input id="inpDesc">
+                    </div>
+                    <button class="btn">Add Task</button>
+                </form>
+            </div>
+
+            <div class="box">
+                <div id="taskList"></div>
+            </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="view-calendar" class="view">
+            <div class="box">
+                <div class="flex" style="justify-content: space-between;">
+                    <button class="btn btn-outline" onclick="App.prevMonth()">&lt;</button>
+                    <h3 id="monthYear"></h3>
+                    <button class="btn btn-outline" onclick="App.nextMonth()">&gt;</button>
+                </div>
+                <div class="calendar-grid" id="calendarDays"></div>
+            </div>
+        </div>
+
+        <!-- Timer View -->
+        <div id="view-timer" class="view">
+            <div class="box">
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="timer-controls">
+                    <button class="btn" onclick="App.startTimer()">Start</button>
+                    <button class="btn btn-outline" onclick="App.pauseTimer()">Pause</button>
+                    <button class="btn btn-outline" onclick="App.resetTimer()">Reset</button>
+                </div>
+                <div class="timer-controls">
+                    <button class="mode-btn btn btn-outline" data-time="25">Focus</button>
+                    <button class="mode-btn btn btn-outline" data-time="5">Short Break</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
